@@ -41,6 +41,7 @@ describe('readData', () => {
         longBreakInterval: 4,
         notificationEnabled: false,
         tickSoundEnabled: true,
+        language: 'en',
       },
     };
     fs.mkdirSync(testDir, { recursive: true });
@@ -71,6 +72,7 @@ describe('writeData', () => {
         longBreakInterval: 3,
         notificationEnabled: true,
         tickSoundEnabled: false,
+        language: 'en',
       },
     };
     writeData(input);
