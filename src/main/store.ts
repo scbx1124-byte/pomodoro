@@ -30,6 +30,7 @@ export interface Settings {
   longBreakInterval: number;
   notificationEnabled: boolean;
   tickSoundEnabled: boolean;
+  language: 'en' | 'zh' | 'ja';
 }
 
 export interface AppData {
@@ -48,6 +49,7 @@ const DEFAULT_DATA: AppData = {
     longBreakInterval: 4,
     notificationEnabled: true,
     tickSoundEnabled: false,
+    language: 'en',
   },
 };
 

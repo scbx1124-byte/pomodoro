@@ -37,6 +37,7 @@ const SettingsSchema = z.object({
   longBreakInterval: z.number().int().min(1).max(10).optional(),
   notificationEnabled: z.boolean().optional(),
   tickSoundEnabled: z.boolean().optional(),
+  language: z.enum(['en', 'zh', 'ja']).optional(),
 });
 
 export function registerIpcHandlers(): void {

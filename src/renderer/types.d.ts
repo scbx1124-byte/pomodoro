@@ -26,6 +26,7 @@ interface Settings {
   longBreakInterval: number;
   notificationEnabled: boolean;
   tickSoundEnabled: boolean;
+  language: 'en' | 'zh' | 'ja';
 }
 
 type TimerPhase = 'idle' | 'focus' | 'shortBreak' | 'longBreak';
