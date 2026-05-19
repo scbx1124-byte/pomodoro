@@ -1,0 +1,57 @@
+{
+  "tabs": {
+    "timer": "计时",
+    "tasks": "任务",
+    "stats": "统计",
+    "settings": "设置"
+  },
+  "timer": {
+    "phase": {
+      "focus": "专注",
+      "shortBreak": "短休息",
+      "longBreak": "长休息",
+      "ready": "准备"
+    },
+    "startFocus": "开始专注",
+    "pause": "暂停",
+    "resume": "继续",
+    "stop": "停止"
+  },
+  "tasks": {
+    "placeholder": "你在做什么？",
+    "pomosLabel": "番茄数:",
+    "add": "添加",
+    "active": "进行中",
+    "done": "已完成",
+    "pomos": "番茄",
+    "noActive": "暂无任务，添加一个吧。"
+  },
+  "stats": {
+    "week": "周",
+    "month": "月",
+    "all": "全部",
+    "sessions": "会话",
+    "focusTime": "专注时间",
+    "completion": "完成率",
+    "dailyBreakdown": "每日统计",
+    "noSessions": "暂无专注记录。"
+  },
+  "settings": {
+    "durations": "时长设置（分钟）",
+    "focus": "专注",
+    "shortBreak": "短休息",
+    "longBreak": "长休息",
+    "longBreakInterval": "长休息间隔",
+    "longBreakDesc": "每完成 N 次专注后进行长休息",
+    "interval": "间隔",
+    "notifications": "通知",
+    "notificationDesc": "计时完成提醒",
+    "language": "语言",
+    "loading": "加载中..."
+  },
+  "lang": {
+    "en": "EN",
+    "zh": "中文",
+    "ja": "日本語"
+  }
+}

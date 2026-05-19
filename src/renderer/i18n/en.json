@@ -1,0 +1,57 @@
+{
+  "tabs": {
+    "timer": "Timer",
+    "tasks": "Tasks",
+    "stats": "Stats",
+    "settings": "Settings"
+  },
+  "timer": {
+    "phase": {
+      "focus": "Focus",
+      "shortBreak": "Short Break",
+      "longBreak": "Long Break",
+      "ready": "Ready"
+    },
+    "startFocus": "Start Focus",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop"
+  },
+  "tasks": {
+    "placeholder": "What are you working on?",
+    "pomosLabel": "Pomos:",
+    "add": "Add",
+    "active": "Active",
+    "done": "Done",
+    "pomos": "pomos",
+    "noActive": "No active tasks. Add one above."
+  },
+  "stats": {
+    "week": "Week",
+    "month": "Month",
+    "all": "All",
+    "sessions": "Sessions",
+    "focusTime": "Focus Time",
+    "completion": "Completion",
+    "dailyBreakdown": "Daily Breakdown",
+    "noSessions": "No focus sessions yet."
+  },
+  "settings": {
+    "durations": "Durations (minutes)",
+    "focus": "Focus",
+    "shortBreak": "Short Break",
+    "longBreak": "Long Break",
+    "longBreakInterval": "Long Break Interval",
+    "longBreakDesc": "Start a long break after every N focus sessions",
+    "interval": "Interval",
+    "notifications": "Notifications",
+    "notificationDesc": "Timer completion alerts",
+    "language": "Language",
+    "loading": "Loading..."
+  },
+  "lang": {
+    "en": "EN",
+    "zh": "中文",
+    "ja": "日本語"
+  }
+}

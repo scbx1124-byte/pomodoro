@@ -1,0 +1,57 @@
+{
+  "tabs": {
+    "timer": "タイマー",
+    "tasks": "タスク",
+    "stats": "統計",
+    "settings": "設定"
+  },
+  "timer": {
+    "phase": {
+      "focus": "集中",
+      "shortBreak": "短休憩",
+      "longBreak": "長休憩",
+      "ready": "準備"
+    },
+    "startFocus": "集中開始",
+    "pause": "一時停止",
+    "resume": "再開",
+    "stop": "停止"
+  },
+  "tasks": {
+    "placeholder": "何に取り組んでいますか？",
+    "pomosLabel": "ポモ:",
+    "add": "追加",
+    "active": "進行中",
+    "done": "完了",
+    "pomos": "ポモ",
+    "noActive": "アクティブなタスクはありません。"
+  },
+  "stats": {
+    "week": "週",
+    "month": "月",
+    "all": "全期間",
+    "sessions": "セッション",
+    "focusTime": "集中時間",
+    "completion": "完了率",
+    "dailyBreakdown": "日別集計",
+    "noSessions": "まだ集中セッションがありません。"
+  },
+  "settings": {
+    "durations": "時間設定（分）",
+    "focus": "集中",
+    "shortBreak": "短休憩",
+    "longBreak": "長休憩",
+    "longBreakInterval": "長休憩の間隔",
+    "longBreakDesc": "N回の集中後に長休憩を開始",
+    "interval": "間隔",
+    "notifications": "通知",
+    "notificationDesc": "タイマー完了アラート",
+    "language": "言語",
+    "loading": "読み込み中..."
+  },
+  "lang": {
+    "en": "EN",
+    "zh": "中文",
+    "ja": "日本語"
+  }
+}
