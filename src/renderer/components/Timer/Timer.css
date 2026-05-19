@@ -1,0 +1,84 @@
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.timer-ring {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+.timer-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timer-phase {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.timer-time {
+  font-family: var(--font-mono);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.timer-session {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.timer-controls {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.timer-controls button {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-start {
+  background: var(--color-primary);
+  color: #fff;
+  width: 100%;
+}
+
+.btn-start:hover {
+  background: var(--color-primary-light);
+}
+
+.btn-pause {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn-resume {
+  background: var(--color-short-break);
+  color: #fff;
+}
+
+.btn-stop {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-text-muted) !important;
+}
