@@ -3,7 +3,8 @@
   "productName": "Pomodoro",
   "version": "1.0.0",
   "description": "Pomodoro timer application",
-  "main": ".vite/build/main.js",
+  "author": "Pomodoro",
+  "main": ".vite/build/index.js",
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",
