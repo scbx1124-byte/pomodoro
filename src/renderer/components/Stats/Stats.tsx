@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './Stats.css';
 
 export default function Stats() {
+  const { t } = useTranslation();
   const [range, setRange] = useState<'week' | 'month' | 'all'>('week');
   const [records, setRecords] = useState<TimerRecord[]>([]);
 
@@ -26,6 +28,12 @@ export default function Stats() {
   const hours = Math.floor(totalFocusMinutes / 60);
   const mins = totalFocusMinutes % 60;
 
+  const rangeLabels: Record<string, string> = {
+    week: t('stats.week'),
+    month: t('stats.month'),
+    all: t('stats.all'),
+  };
+
   return (
     <div className="stats-container">
       <div className="stats-range-row">
@@ -35,7 +43,7 @@ export default function Stats() {
             className={`stats-range-btn ${range === r ? 'active' : ''}`}
             onClick={() => setRange(r)}
           >
-            {r === 'week' ? 'Week' : r === 'month' ? 'Month' : 'All'}
+            {rangeLabels[r]}
           </button>
         ))}
       </div>
@@ -43,20 +51,20 @@ export default function Stats() {
       <div className="stats-cards">
         <div className="stat-card">
           <span className="stat-value">{totalFocus}</span>
-          <span className="stat-label">Sessions</span>
+          <span className="stat-label">{t('stats.sessions')}</span>
         </div>
         <div className="stat-card">
           <span className="stat-value">{hours}h {mins}m</span>
-          <span className="stat-label">Focus Time</span>
+          <span className="stat-label">{t('stats.focusTime')}</span>
         </div>
         <div className="stat-card">
           <span className="stat-value">{completionRate}%</span>
-          <span className="stat-label">Completion</span>
+          <span className="stat-label">{t('stats.completion')}</span>
         </div>
       </div>
 
       <div className="stats-daily">
-        <h3 className="stats-heading">Daily Breakdown</h3>
+        <h3 className="stats-heading">{t('stats.dailyBreakdown')}</h3>
         {dailyEntries.map(([day, count]) => (
           <div key={day} className="stats-daily-row">
             <span className="stats-day">{day}</span>
@@ -70,7 +78,7 @@ export default function Stats() {
           </div>
         ))}
         {dailyEntries.length === 0 && (
-          <p className="stats-empty">No focus sessions yet.</p>
+          <p className="stats-empty">{t('stats.noSessions')}</p>
         )}
       </div>
     </div>
