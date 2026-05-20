@@ -1,20 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Timer from './components/Timer/Timer';
 import TaskList from './components/TaskList/TaskList';
 import Stats from './components/Stats/Stats';
 import Settings from './components/Settings/Settings';
+import './i18n';
 import './styles/global.css';
 
 type Tab = 'timer' | 'tasks' | 'stats' | 'settings';
 
 export default function App() {
+  const { t, i18n } = useTranslation();
   const [tab, setTab] = useState<Tab>('timer');
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    window.api.getSettings().then(s => {
+      i18n.changeLanguage(s.language);
+      setReady(true);
+    });
+  }, [i18n]);
+
+  if (!ready) return null;
 
   const tabs: { key: Tab; label: string }[] = [
-    { key: 'timer', label: 'Timer' },
-    { key: 'tasks', label: 'Tasks' },
-    { key: 'stats', label: 'Stats' },
-    { key: 'settings', label: 'Settings' },
+    { key: 'timer', label: t('tabs.timer') },
+    { key: 'tasks', label: t('tabs.tasks') },
+    { key: 'stats', label: t('tabs.stats') },
+    { key: 'settings', label: t('tabs.settings') },
   ];
 
   return (
@@ -28,22 +41,22 @@ export default function App() {
         width: '100%',
         maxWidth: 380,
       }}>
-        {tabs.map(t => (
+        {tabs.map(tabItem => (
           <button
-            key={t.key}
-            onClick={() => setTab(t.key)}
+            key={tabItem.key}
+            onClick={() => setTab(tabItem.key)}
             style={{
               flex: 1,
               padding: '8px 12px',
               borderRadius: 10,
-              background: tab === t.key ? 'var(--color-primary)' : 'transparent',
-              color: tab === t.key ? '#fff' : 'var(--color-text-muted)',
+              background: tab === tabItem.key ? 'var(--color-primary)' : 'transparent',
+              color: tab === tabItem.key ? '#fff' : 'var(--color-text-muted)',
               fontSize: 14,
               fontWeight: 500,
               transition: 'all 0.2s',
             }}
           >
-            {t.label}
+            {tabItem.label}
           </button>
         ))}
       </nav>
