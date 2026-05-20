@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import LangToggle from '../LangToggle/LangToggle';
 import './Timer.css';
 
 export default function Timer() {
+  const { t } = useTranslation();
   const [timerState, setTimerState] = useState<TimerState>({
     phase: 'idle',
     remainingSeconds: 0,
@@ -26,10 +29,10 @@ export default function Timer() {
   const circumference = 2 * Math.PI * 110;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
-  const phaseLabel = timerState.phase === 'focus' ? 'Focus'
-    : timerState.phase === 'shortBreak' ? 'Short Break'
-    : timerState.phase === 'longBreak' ? 'Long Break'
-    : 'Ready';
+  const phaseLabel = timerState.phase === 'focus' ? t('timer.phase.focus')
+    : timerState.phase === 'shortBreak' ? t('timer.phase.shortBreak')
+    : timerState.phase === 'longBreak' ? t('timer.phase.longBreak')
+    : t('timer.phase.ready');
 
   const accentColor = timerState.phase === 'focus' ? 'var(--color-focus)'
     : timerState.phase === 'shortBreak' ? 'var(--color-short-break)'
@@ -38,6 +41,7 @@ export default function Timer() {
 
   return (
     <div className="timer-container">
+      <LangToggle />
       <div className="timer-ring">
         <svg width="260" height="260" viewBox="0 0 260 260">
           <circle
@@ -72,22 +76,22 @@ export default function Timer() {
       <div className="timer-controls">
         {timerState.phase === 'idle' && (
           <button className="btn-start" onClick={() => window.api.startFocus()}>
-            Start Focus
+            {t('timer.startFocus')}
           </button>
         )}
         {timerState.phase !== 'idle' && (
           <>
             {timerState.running ? (
               <button className="btn-pause" onClick={() => window.api.pauseTimer()}>
-                Pause
+                {t('timer.pause')}
               </button>
             ) : (
               <button className="btn-resume" onClick={() => window.api.resumeTimer()}>
-                Resume
+                {t('timer.resume')}
               </button>
             )}
             <button className="btn-stop" onClick={() => window.api.stopTimer()}>
-              Stop
+              {t('timer.stop')}
             </button>
           </>
         )}
