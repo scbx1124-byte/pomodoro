@@ -15,13 +15,13 @@ export default function App() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    window.api.getSettings().then(s => {
-      i18n.changeLanguage(s.language);
-      setReady(true);
-    });
-  }, [i18n]);
+    window.api.getSettings()
+      .then(s => i18n.changeLanguage(s.language))
+      .catch(() => { /* use default 'en' */ })
+      .finally(() => setReady(true));
+  }, []);
 
-  if (!ready) return null;
+  if (!ready) return <div className="app-loading" />;
 
   const tabs: { key: Tab; label: string }[] = [
     { key: 'timer', label: t('tabs.timer') },
