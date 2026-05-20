@@ -40,6 +40,7 @@ export default function App() {
         padding: 4,
         width: '100%',
         maxWidth: 380,
+        boxShadow: 'var(--shadow-card)',
       }}>
         {tabs.map(tabItem => (
           <button
@@ -47,13 +48,15 @@ export default function App() {
             onClick={() => setTab(tabItem.key)}
             style={{
               flex: 1,
-              padding: '8px 12px',
-              borderRadius: 10,
+              padding: '10px 12px',
+              borderRadius: 13,
               background: tab === tabItem.key ? 'var(--color-primary)' : 'transparent',
               color: tab === tabItem.key ? '#fff' : 'var(--color-text-muted)',
               fontSize: 14,
-              fontWeight: 500,
+              fontWeight: 700,
               transition: 'all 0.2s',
+              boxShadow: tab === tabItem.key ? '0 4px 0 #45A501' : 'none',
+              transform: tab === tabItem.key ? 'none' : 'none',
             }}
           >
             {tabItem.label}

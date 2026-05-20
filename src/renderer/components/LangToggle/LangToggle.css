@@ -1,20 +1,32 @@
 .lang-toggle {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  top: 16px;
+  right: 16px;
+  min-width: 60px;
+  height: 40px;
+  padding: 6px 14px;
+  border-radius: 20px;
   background: var(--color-surface);
-  color: var(--color-text-muted);
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  box-shadow: var(--shadow-card);
   transition: all 0.2s;
+  letter-spacing: 0.5px;
 }
 .lang-toggle:hover {
   background: var(--color-accent);
-  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+.lang-toggle:active {
+  transform: scale(0.96);
+}
+
+.lang-toggle-icon {
+  font-size: 16px;
 }

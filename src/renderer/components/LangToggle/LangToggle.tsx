@@ -7,8 +7,14 @@ const NEXT_LANG: Record<string, 'en' | 'zh' | 'ja'> = {
   ja: 'en',
 };
 
+const LABEL: Record<string, string> = {
+  en: 'EN',
+  zh: '中',
+  ja: '日',
+};
+
 export default function LangToggle() {
-  const { i18n, t } = useTranslation();
+  const { i18n } = useTranslation();
 
   const cycle = () => {
     const next = NEXT_LANG[i18n.language] || 'en';
@@ -17,8 +23,9 @@ export default function LangToggle() {
   };
 
   return (
-    <button className="lang-toggle" onClick={cycle} title={t('settings.language')}>
-      {t(`lang.${i18n.language}`)}
+    <button className="lang-toggle" onClick={cycle}>
+      <span className="lang-toggle-icon">&#127760;</span>
+      {LABEL[i18n.language] || 'EN'}
     </button>
   );
 }
